@@ -57,34 +57,67 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
  .controls{gap:12px;margin-top:18px}.nav-btn{min-width:96px;padding:13px 12px}.hint{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Mobile-first single-page book: cover, then one page at a time */
+.book{width:min(680px,100%);min-height:0;display:block;perspective:1600px}
+.cover{width:100%;min-height:min(76vh,650px);min-height: min(76svh,650px);border-radius:8px 18px 18px 8px}
+.cover.opening{animation:coverOpen .72s cubic-bezier(.2,.75,.2,1) forwards;transform-origin:left center}
+@keyframes coverOpen{0%{transform:rotateY(0) scale(1);opacity:1}55%{transform:rotateY(-78deg) scale(.96);opacity:.85}100%{transform:rotateY(-105deg) scale(.94);opacity:0}}
+.leaf{width:100%;min-height:min(76vh,650px);min-height:min(76svh,650px);background:var(--paper);border-radius:7px;overflow:hidden;box-shadow:0 24px 70px #0007;transform-origin:left center;animation:leafIn .55s cubic-bezier(.2,.75,.2,1) both}
+.leaf[hidden]{display:none}
+@keyframes leafIn{from{opacity:0;transform:perspective(1200px) rotateY(-16deg) translateX(14px)}to{opacity:1;transform:perspective(1200px) rotateY(0) translateX(0)}}
+.leaf-content{height:100%;min-height:min(76vh,650px);min-height:min(76svh,650px)}
+.leaf .page{height:100%;min-height:min(76vh,650px);min-height:min(76svh,650px);border:0;border-radius:7px;padding:clamp(24px,6vw,48px)}
+.leaf .photo-page{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#e9dfcf,var(--paper) 9%,var(--paper))}
+.leaf .photo-frame{height:min(48vh,390px);height:min(48svh,390px);width:min(100%,440px);margin:clamp(18px,4vh,30px) auto;padding:9px;transform:rotate(-.6deg)}
+.leaf .photo-caption{font-size:15px}
+.leaf .text-page{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(90deg,#eee4d5,var(--paper) 8%)}
+.leaf .text-inner{max-width:440px;padding:24px 0}
+.leaf .text-inner h2{font-size:clamp(32px,7vw,48px);line-height:1.13}
+.leaf .text-inner p{font-size:clamp(19px,4.2vw,24px);line-height:1.6}
+.controls{gap:clamp(10px,3vw,22px);margin-top:20px}
+.nav-btn{min-width:105px}
+.counter{min-width:78px}
+.hint{max-width:420px;line-height:1.5}
+@media(min-width:760px){
+ .shell{padding-top:28px}
+ .book{width:min(680px,82vw)}
+ .cover{min-height:600px}
+ .leaf,.leaf-content,.leaf .page{min-height:600px}
+ .leaf .photo-frame{height:390px}
+}
+@media(max-width:640px){
+ .shell{padding:18px 14px 24px}
+ .topline{margin:4px 0 15px;font-size:9px}
+ .book{width:100%;max-width:520px}
+ .cover{min-height:min(74svh,620px);padding:30px 25px}
+ .cover h1{font-size:clamp(38px,10vw,54px)}
+ .cover p{font-size:17px}
+ .open-btn{margin-top:34px}
+ .leaf,.leaf-content{min-height:min(74svh,620px)}
+ .leaf .page{min-height:min(74svh,620px);padding:24px 22px}
+ .leaf .photo-frame{height:min(46svh,360px);margin:22px auto 16px}
+ .leaf .text-inner{padding:20px 0}
+ .leaf .text-inner h2{font-size:clamp(31px,8vw,42px);margin-bottom:20px}
+ .leaf .text-inner p{font-size:19px;line-height:1.55}
+ .leaf .ornament{margin-bottom:22px}
+ .leaf .small-heart{margin-top:22px}
+ .controls{margin-top:16px}
+ .nav-btn{min-width:100px;padding:13px 10px}
+ .hint{font-size:11px;margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.cover.opening,.leaf{animation:none!important}}
 </style></head>
 <body><main class="shell">
 <div class="topline">✦ маленькая книга о самом важном ✦</div>
 <div class="book" id="book">
 <section class="cover" id="cover">
+
 <div class="cover-mark">✧ ❄ ✧</div><h1>С Новым годом, мама!</h1><p>Небольшая книга о том, за что я тебя люблю</p>
 <button class="open-btn" id="open">Открыть книгу</button>
+
 </section>
-<section class="spread" aria-label="Причина 1" >
-  <div class="page photo-page"><div class="page-number">01 / 05</div><div class="photo-frame"><img src="photos/mom-1.jpg" alt="Фотография: Твоё тепло"></div><div class="photo-caption">Мама и я</div></div>
-  <div class="page text-page"><div class="page-number">МОЯ ПРИЧИНА № 1</div><div class="text-inner"><span class="ornament">✧</span><h2>Твоё тепло</h2><p>Рядом с тобой даже самый обычный день становится уютным.</p><span class="small-heart">♥</span></div><div class="page-footer">С теплом и любовью</div></div>
- </section>
-<section class="spread" aria-label="Причина 2" hidden>
-  <div class="page photo-page"><div class="page-number">02 / 05</div><div class="photo-frame"><img src="photos/mom-2.jpg" alt="Фотография: Ты умеешь слушать"></div><div class="photo-caption">Мама и я</div></div>
-  <div class="page text-page"><div class="page-number">МОЯ ПРИЧИНА № 2</div><div class="text-inner"><span class="ornament">✧</span><h2>Ты умеешь слушать</h2><p>С тобой можно говорить обо всём и не бояться быть собой.</p><span class="small-heart">♥</span></div><div class="page-footer">С теплом и любовью</div></div>
- </section>
-<section class="spread" aria-label="Причина 3" hidden>
-  <div class="page photo-page"><div class="page-number">03 / 05</div><div class="photo-frame"><img src="photos/mom-3.jpg" alt="Фотография: Ты веришь в меня"></div><div class="photo-caption">Мама и я</div></div>
-  <div class="page text-page"><div class="page-number">МОЯ ПРИЧИНА № 3</div><div class="text-inner"><span class="ornament">✧</span><h2>Ты веришь в меня</h2><p>Твоя вера придаёт мне сил, даже когда я сомневаюсь.</p><span class="small-heart">♥</span></div><div class="page-footer">С теплом и любовью</div></div>
- </section>
-<section class="spread" aria-label="Причина 4" hidden>
-  <div class="page photo-page"><div class="page-number">04 / 05</div><div class="photo-frame"><img src="photos/mom-4.jpg" alt="Фотография: Твоя забота"></div><div class="photo-caption">Мама и я</div></div>
-  <div class="page text-page"><div class="page-number">МОЯ ПРИЧИНА № 4</div><div class="text-inner"><span class="ornament">✧</span><h2>Твоя забота</h2><p>Ты замечаешь мелочи и умеешь поддержать именно тогда, когда нужно.</p><span class="small-heart">♥</span></div><div class="page-footer">С теплом и любовью</div></div>
- </section>
-<section class="spread" aria-label="Причина 5" hidden>
-  <div class="page photo-page"><div class="page-number">05 / 05</div><div class="photo-frame"><img src="photos/mom-5.jpg" alt="Фотография: Твоя нежность"></div><div class="photo-caption">Мама и я</div></div>
-  <div class="page text-page"><div class="page-number">МОЯ ПРИЧИНА № 5</div><div class="text-inner"><span class="ornament">✧</span><h2>Твоя нежность</h2><p>В каждом твоём добром жесте чувствуется, как сильно ты любишь.</p><span class="small-heart">♥</span></div><div class="page-footer">С теплом и любовью</div></div>
- </section>
+<section class="leaf" id="leaf" hidden aria-live="polite"><div class="leaf-content" id="leafContent"></div></section>
 </div>
 <div class="controls" id="controls" hidden>
 <button class="nav-btn" id="prev" type="button">← Назад</button>
@@ -94,20 +127,44 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 <p class="hint" id="hint">Листай страницы — каждая о чём-то важном.</p>
 </main>
 <script>
-const cover=document.getElementById('cover'),spreads=[...document.querySelectorAll('.spread')],controls=document.getElementById('controls'),prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),hint=document.getElementById('hint');
-let current=-1;
-function show(index){
- current=index;cover.hidden=true;spreads.forEach((s,i)=>s.hidden=i!==index);
- controls.hidden=false;counter.textContent=String(index+1).padStart(2,'0')+' / '+String(spreads.length).padStart(2,'0');
- prev.disabled=index===0;next.textContent=index===spreads.length-1?'На обложку':'Дальше →';
- hint.textContent=index===spreads.length-1?'Это лишь несколько причин. Люблю тебя!':'Листай дальше — впереди ещё одна страница.';
+const cover=document.getElementById('cover'),leaf=document.getElementById('leaf'),leafContent=document.getElementById('leafContent'),controls=document.getElementById('controls'),prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),hint=document.getElementById('hint');
+const pages=["<div class=\"page photo-page\"><div class=\"page-number\">01 / 05</div><div class=\"photo-frame\"><img src=\"photos/mom-1.jpg\" alt=\"Фотография: Твоё тепло\"></div><div class=\"photo-caption\">Мама и я</div></div>","<div class=\"page text-page\"><div class=\"page-number\">МОЯ ПРИЧИНА № 1</div><div class=\"text-inner\"><span class=\"ornament\">✧</span><h2>Твоё тепло</h2><p>Рядом с тобой даже самый обычный день становится уютным.</p><span class=\"small-heart\">♥</span></div><div class=\"page-footer\">С теплом и любовью</div></div>","<div class=\"page photo-page\"><div class=\"page-number\">02 / 05</div><div class=\"photo-frame\"><img src=\"photos/mom-2.jpg\" alt=\"Фотография: Ты умеешь слушать\"></div><div class=\"photo-caption\">Мама и я</div></div>","<div class=\"page text-page\"><div class=\"page-number\">МОЯ ПРИЧИНА № 2</div><div class=\"text-inner\"><span class=\"ornament\">✧</span><h2>Ты умеешь слушать</h2><p>С тобой можно говорить обо всём и не бояться быть собой.</p><span class=\"small-heart\">♥</span></div><div class=\"page-footer\">С теплом и любовью</div></div>","<div class=\"page photo-page\"><div class=\"page-number\">03 / 05</div><div class=\"photo-frame\"><img src=\"photos/mom-3.jpg\" alt=\"Фотография: Ты веришь в меня\"></div><div class=\"photo-caption\">Мама и я</div></div>","<div class=\"page text-page\"><div class=\"page-number\">МОЯ ПРИЧИНА № 3</div><div class=\"text-inner\"><span class=\"ornament\">✧</span><h2>Ты веришь в меня</h2><p>Твоя вера придаёт мне сил, даже когда я сомневаюсь.</p><span class=\"small-heart\">♥</span></div><div class=\"page-footer\">С теплом и любовью</div></div>","<div class=\"page photo-page\"><div class=\"page-number\">04 / 05</div><div class=\"photo-frame\"><img src=\"photos/mom-4.jpg\" alt=\"Фотография: Твоя забота\"></div><div class=\"photo-caption\">Мама и я</div></div>","<div class=\"page text-page\"><div class=\"page-number\">МОЯ ПРИЧИНА № 4</div><div class=\"text-inner\"><span class=\"ornament\">✧</span><h2>Твоя забота</h2><p>Ты замечаешь мелочи и умеешь поддержать именно тогда, когда нужно.</p><span class=\"small-heart\">♥</span></div><div class=\"page-footer\">С теплом и любовью</div></div>","<div class=\"page photo-page\"><div class=\"page-number\">05 / 05</div><div class=\"photo-frame\"><img src=\"photos/mom-5.jpg\" alt=\"Фотография: Твоя нежность\"></div><div class=\"photo-caption\">Мама и я</div></div>","<div class=\"page text-page\"><div class=\"page-number\">МОЯ ПРИЧИНА № 5</div><div class=\"text-inner\"><span class=\"ornament\">✧</span><h2>Твоя нежность</h2><p>В каждом твоём добром жесте чувствуется, как сильно ты любишь.</p><span class=\"small-heart\">♥</span></div><div class=\"page-footer\">С теплом и любовью</div></div>"];
+let current=-1,touchX=0,touchY=0,opening=false;
+function render(index,animate=true){
+ current=index;
+ leafContent.innerHTML=pages[index];
+ leaf.hidden=false;
+ if(animate){leaf.style.animation='none';void leaf.offsetWidth;leaf.style.animation='';}
+ controls.hidden=false;
+ counter.textContent=String(Math.floor(index/2)+1).padStart(2,'0')+' / 05';
+ const isPhoto=index%2===0;
+ prev.disabled=index===0;
+ next.textContent=index===pages.length-1?'Обложка':'→';
+ hint.textContent=isPhoto?'Свайпни вправо, чтобы открыть вторую половинку страницы.':'Листай дальше к следующей причине.';
 }
-document.getElementById('open').addEventListener('click',()=>show(0));
-prev.addEventListener('click',()=>{if(current>0)show(current-1);else{current=-1;spreads.forEach(s=>s.hidden=true);cover.hidden=false;controls.hidden=true;hint.textContent='Листай страницы — каждая о чём-то важном.'}});
-next.addEventListener('click',()=>{if(current<spreads.length-1)show(current+1);else{spreads.forEach(s=>s.hidden=true);cover.hidden=false;controls.hidden=true;current=-1;hint.textContent='Спасибо, что прочитал(а). ♥'}});
-document.addEventListener('keydown',e=>{if(controls.hidden)return;if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()});
-document.querySelectorAll('.photo-frame img').forEach((img,i)=>img.addEventListener('error',()=>{const placeholder=document.createElement('div');placeholder.className='photo-placeholder';placeholder.textContent='ФОТО '+(i+1);placeholder.style.cssText='width:100%;height:100%;display:grid;place-items:center;background:#c9c4ba;color:#69645d;font:12px Arial,sans-serif;letter-spacing:.2em';img.replaceWith(placeholder);}));
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
- let count=0;setInterval(()=>{if(count>8)return;const f=document.createElement('span');f.className='snow';f.textContent=Math.random()>.5?'❄':'✧';f.style.left=Math.random()*100+'vw';f.style.fontSize=9+Math.random()*12+'px';f.style.setProperty('--x',(Math.random()*90-45)+'px');f.style.animationDuration=9+Math.random()*7+'s';document.body.appendChild(f);count++;setTimeout(()=>{f.remove();count--},17000)},850);
+function openBook(){
+ if(opening||current!==-1)return;
+ opening=true;cover.classList.add('opening');
+ setTimeout(()=>{cover.hidden=true;cover.classList.remove('opening');opening=false;render(0,false)},620);
 }
+function goNext(){
+ if(current<0)return;
+ if(current<pages.length-1)render(current+1);
+ else closeBook();
+}
+function goPrev(){
+ if(current<=0){closeBook();return}
+ render(current-1);
+}
+function closeBook(){
+ current=-1;leaf.hidden=true;controls.hidden=true;cover.hidden=false;cover.style.animation='coverIn .55s both';hint.textContent='Нажми на обложку, чтобы снова открыть книгу.';
+}
+document.getElementById('open').addEventListener('click',openBook);
+prev.addEventListener('click',goPrev);next.addEventListener('click',goNext);
+leaf.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
+leaf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15){if(dx>0)goNext();else goPrev()}},{passive:true});
+document.addEventListener('keydown',e=>{if(controls.hidden)return;if(e.key==='ArrowRight')goNext();if(e.key==='ArrowLeft')goPrev()});
+function installPhotoFallback(){const img=leafContent.querySelector('.photo-frame img');if(img)img.addEventListener('error',()=>{const p=document.createElement('div');p.className='photo-placeholder';p.textContent='ФОТО '+(Math.floor(current/2)+1);p.style.cssText='width:100%;height:100%;display:grid;place-items:center;background:#c9c4ba;color:#69645d;font:12px Arial,sans-serif;letter-spacing:.2em';img.replaceWith(p)},{once:true})}
+const observer=new MutationObserver(installPhotoFallback);observer.observe(leafContent,{childList:true,subtree:true});
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){let count=0;setInterval(()=>{if(count>7)return;const f=document.createElement('span');f.className='snow';f.textContent=Math.random()>.5?'❄':'✧';f.style.left=Math.random()*100+'vw';f.style.fontSize=9+Math.random()*12+'px';f.style.setProperty('--x',(Math.random()*70-35)+'px');f.style.animationDuration=10+Math.random()*8+'s';document.body.appendChild(f);count++;setTimeout(()=>{f.remove();count--},19000)},1100)}
 </script></body></html>
