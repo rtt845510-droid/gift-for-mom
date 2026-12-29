@@ -6,9 +6,9 @@
 <title>С Новым годом, мама!</title>
 <style>
 :root{--bg:#291b29;--paper:#fbf3eb;--ink:#46343c;--muted:#e5cfc7;--accent:#a94e60;--line:#d8bcae;--gold:#e0bd82}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#634052 0%,transparent 58%),linear-gradient(180deg,#392538,#291d2c 65%,#211b27);background-attachment:fixed;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.58;background-image:radial-gradient(2px 2px at 18% 22%,#fff0e8 98%,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#f7dfe1 98%,transparent),radial-gradient(2px 2px at 63% 46%,#fff0e8 98%,transparent),radial-gradient(1.5px 1.5px at 30% 72%,#f7dfe1 98%,transparent);background-size:210px 230px;animation:snow 20s linear infinite}
+*{box-sizing:border-box}html{min-height:100%;background:#211b27;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#634052 0%,transparent 58%),linear-gradient(180deg,#392538,#291d2c 65%,#211b27);background-color:#211b27;background-attachment:scroll;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.58;background-image:radial-gradient(2px 2px at 18% 22%,#fff0e8 98%,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#f7dfe1 98%,transparent),radial-gradient(2px 2px at 63% 46%,#fff0e8 98%,transparent),radial-gradient(1.5px 1.5px at 30% 72%,#f7dfe1 98%,transparent);background-size:210px 230px;animation:snow 36s linear infinite}
 @keyframes snow{to{background-position:0 230px}}
 main{position:relative;z-index:1;width:min(680px,calc(100% - 32px));margin:auto}
 header{text-align:center;padding:76px 12px 48px;position:relative;animation:heroIn 1s cubic-bezier(.2,.8,.2,1) both}
@@ -18,7 +18,7 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,9vw,62px);line
 header p{display:none}
 h2{font-family:Georgia,serif;font-weight:400;text-align:center;font-size:clamp(27px,6vw,38px);margin:0 0 30px;color:#e8c7c0;text-wrap:balance}
 .reasons{display:grid;gap:26px;padding-bottom:58px}
-.reason{position:relative;background:var(--paper);border:1px solid rgba(224,189,130,.62);overflow:hidden;box-shadow:0 14px 32px rgba(0,0,0,.24);animation:cardRise .85s cubic-bezier(.18,.72,.25,1) both;animation-delay:calc(var(--i,0)*.14s);transition:transform .45s ease,box-shadow .45s ease}
+.reason{position:relative;background:var(--paper);border:1px solid rgba(224,189,130,.62);overflow:hidden;box-shadow:0 14px 32px rgba(0,0,0,.24);animation:cardRise .48s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.14s);transition:transform .28s ease,box-shadow .28s ease}
 .reason:nth-child(odd){--tilt:-.65deg;margin-right:13px;border-radius:16px 5px 16px 5px}
 .reason:nth-child(even){--tilt:.65deg;margin-left:13px;border-radius:5px 16px 5px 16px}
 .reason:hover{transform:translateY(-6px) rotate(0deg);box-shadow:0 24px 44px rgba(0,0,0,.32)}
@@ -36,7 +36,7 @@ h2{font-family:Georgia,serif;font-weight:400;text-align:center;font-size:clamp(2
 footer{text-align:center;padding:10px 0 55px;color:#e2c18e;font:italic 18px Georgia,serif;animation:softPulse 4s ease-in-out infinite}
 .snowflake{position:fixed;top:-24px;z-index:4;pointer-events:none;color:#fff0e8;text-shadow:0 0 9px rgba(255,231,226,.8);animation:flakeFall linear forwards}
 @keyframes flakeFall{to{transform:translate3d(var(--drift),110vh,0) rotate(280deg);opacity:.1}}
-@keyframes cardRise{from{opacity:0;transform:translateY(42px) rotate(var(--tilt,0deg)) scale(.97);filter:blur(3px)}to{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg)) scale(1);filter:blur(0)}}
+@keyframes cardRise{from{opacity:0;transform:translateY(20px) rotate(var(--tilt,0deg)) scale(.985)}to{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg)) scale(1)}}
 @keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes photoShine{0%,55%{transform:translateX(-120%)}78%,100%{transform:translateX(120%)}}
 @keyframes twinkle{0%,100%{opacity:.55;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.35)}}
@@ -65,16 +65,16 @@ const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion
 if(!reduceMotion){
  let count=0;
  const makeSnow=()=>{
-  if(count>24)return;
+  if(count>=10)return;
   const flake=document.createElement('span');flake.className='snowflake';
   flake.textContent=Math.random()>.5?'❄':'✧';flake.style.left=(Math.random()*100)+'vw';
   flake.style.fontSize=(9+Math.random()*12)+'px';flake.style.opacity=(.35+Math.random()*.55);
   flake.style.setProperty('--drift',((Math.random()-.5)*140)+'px');
-  flake.style.animationDuration=(7+Math.random()*8)+'s';document.body.appendChild(flake);count++;
-  setTimeout(()=>{flake.remove();count--},16000);
+  flake.style.animationDuration=(9+Math.random()*4)+'s';document.body.appendChild(flake);count++;
+  setTimeout(()=>{flake.remove();count--},14000);
  };
- for(let i=0;i<15;i++)setTimeout(makeSnow,i*260);
- setInterval(makeSnow,520);
+ for(let i=0;i<6;i++)setTimeout(makeSnow,i*420);
+ setInterval(makeSnow,1200);
 }
 document.querySelectorAll('.photo img').forEach((img,i)=>img.addEventListener('error',()=>{
  const frame=img.parentElement;frame.classList.add('empty');frame.textContent='ФОТО '+(i+1);
