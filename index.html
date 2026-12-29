@@ -18,7 +18,7 @@ h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,9vw,62px);line
 header p{display:none}
 h2{font-family:Georgia,serif;font-weight:400;text-align:center;font-size:clamp(27px,6vw,38px);margin:0 0 30px;color:#e8c7c0;text-wrap:balance}
 .reasons{display:grid;gap:26px;padding-bottom:58px}
-.reason{position:relative;background:var(--paper);border:1px solid rgba(224,189,130,.62);overflow:hidden;box-shadow:0 14px 32px rgba(0,0,0,.24);animation:cardRise .48s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.14s);transition:transform .28s ease,box-shadow .28s ease}
+.reason{position:relative;background:var(--paper);border:1px solid rgba(224,189,130,.62);overflow:hidden;box-shadow:0 14px 32px rgba(0,0,0,.24);animation:cardRise .48s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.14s);transition:transform .35s ease,box-shadow .35s ease}\nbody.reveal-on-scroll .reason:not(.seen){opacity:0;transform:translateY(18px) scale(.985);animation:none}\nbody.reveal-on-scroll .reason.seen{animation:gentleReveal .75s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i,0)*.08s)}
 .reason:nth-child(odd){--tilt:-.65deg;margin-right:13px;border-radius:16px 5px 16px 5px}
 .reason:nth-child(even){--tilt:.65deg;margin-left:13px;border-radius:5px 16px 5px 16px}
 .reason:hover{transform:translateY(-6px) rotate(0deg);box-shadow:0 24px 44px rgba(0,0,0,.32)}
@@ -37,7 +37,7 @@ footer{text-align:center;padding:10px 0 55px;color:#e2c18e;font:italic 18px Geor
 .snowflake{position:fixed;top:-24px;z-index:4;pointer-events:none;color:#fff0e8;text-shadow:0 0 9px rgba(255,231,226,.8);animation:flakeFall linear forwards}
 @keyframes flakeFall{to{transform:translate3d(var(--drift),110vh,0) rotate(280deg);opacity:.1}}
 @keyframes cardRise{from{opacity:0;transform:translateY(20px) rotate(var(--tilt,0deg)) scale(.985)}to{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg)) scale(1)}}
-@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gentleReveal{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}\n@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes photoShine{0%,55%{transform:translateX(-120%)}78%,100%{transform:translateX(120%)}}
 @keyframes twinkle{0%,100%{opacity:.55;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.35)}}
 @keyframes softPulse{0%,100%{opacity:.72}50%{opacity:1}}
@@ -60,7 +60,7 @@ footer{text-align:center;padding:10px 0 55px;color:#e2c18e;font:italic 18px Geor
 <footer>С любовью ❤️</footer>
 </main>
 <script>
-document.querySelectorAll('.reason').forEach((card,i)=>card.style.setProperty('--i',i));
+document.querySelectorAll('.reason').forEach((card,i)=>card.style.setProperty('--i',i));\nif(!reduceMotion && 'IntersectionObserver' in window){\n document.body.classList.add('reveal-on-scroll');\n const revealObserver=new IntersectionObserver((entries,observer)=>{\n  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target);}});\n },{threshold:.16,rootMargin:'0px 0px -35px 0px'});\n document.querySelectorAll('.reason').forEach(card=>revealObserver.observe(card));\n}
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduceMotion){
  let count=0;
