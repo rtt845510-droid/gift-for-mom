@@ -171,7 +171,7 @@ if(openButton)openButton.addEventListener('click',openBook);
 else console.error('Book cover button was not found');
 prev.addEventListener('click',goPrev);next.addEventListener('click',goNext);
 leaf.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
-leaf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15){if(dx>0)goNext();else goPrev()}},{passive:true});
+leaf.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15){if(dx<0)goNext();else goPrev()}},{passive:true});
 document.addEventListener('keydown',e=>{if(controls.hidden)return;if(e.key==='ArrowRight')goNext();if(e.key==='ArrowLeft')goPrev()});
 function installPhotoFallback(){const img=leafContent.querySelector('.photo-frame img');if(img)img.addEventListener('error',()=>{const p=document.createElement('div');p.className='photo-placeholder';p.textContent='ФОТО '+(Math.floor(current/2)+1);p.style.cssText='width:100%;height:100%;display:grid;place-items:center;background:#c9c4ba;color:#69645d;font:12px Arial,sans-serif;letter-spacing:.2em';img.replaceWith(p)},{once:true})}
 const observer=new MutationObserver(installPhotoFallback);observer.observe(leafContent,{childList:true,subtree:true});
