@@ -1,33 +1,42 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8eee9"><title>Олеся — самая лучшая мама</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1ed">
+<title>С Новым годом, мама!</title>
 <style>
-:root{--bg:#fbf5ef;--ink:#392f31;--muted:#827477;--rose:#c94f61;--pink:#f1d8d6;--line:#ead9d3;--white:#fffaf7}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#c98e8e 0.6px,transparent .6px);background-size:18px 18px;mask-image:linear-gradient(to bottom,black,transparent 65%)}
-.wrap{width:min(1050px,calc(100% - 36px));margin:auto}.hero{min-height:88svh;display:grid;place-items:center;text-align:center;position:relative;padding:70px 0}
-.hero:before,.hero:after{content:"♡";position:absolute;color:#e8c4c3;font-size:clamp(90px,18vw,180px);font-family:serif;z-index:-1}.hero:before{top:12%;left:4%;transform:rotate(-18deg)}.hero:after{right:4%;bottom:10%;transform:rotate(15deg)}
-.kicker{font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--rose)}h1,h2,.reason-title{font-family:'Playfair Display',serif;font-weight:500}
-h1{font-size:clamp(58px,12vw,112px);line-height:.92;letter-spacing:-.045em;margin:24px 0 18px}h1 em{color:var(--rose);font-weight:500}.hero p{font-size:15px;color:var(--muted);line-height:1.7;max-width:380px;margin:0 auto}
-.scroll{display:inline-flex;align-items:center;gap:12px;margin-top:35px;color:var(--rose);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none}.scroll i{display:grid;place-items:center;width:34px;height:34px;border:1px solid #dca9aa;border-radius:50%;font-style:normal;font-size:17px}
-.reasons-head{text-align:center;padding:35px 0 28px}.reasons-head h2{font-size:clamp(38px,7vw,66px);margin:12px 0 8px}.reasons-head p{color:var(--muted);font-size:13px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-bottom:70px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 12px 35px #8b5a5510;transform:translateY(0);transition:transform .35s,box-shadow .35s}.card:nth-child(even){margin-top:42px}.card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #8b5a5520}
-.photo{height:clamp(190px,29vw,310px);position:relative;background:linear-gradient(135deg,#f3d9d5,#f8e9df);overflow:hidden}.photo img{width:100%;height:100%;display:block;object-fit:cover;position:relative;z-index:1}.photo.empty:after{content:"ТВОЁ ФОТО ЗДЕСЬ  ✿";position:absolute;inset:0;display:grid;place-items:center;color:#b8797b;font-size:11px;font-weight:700;letter-spacing:.17em}
-.card-body{padding:21px 23px 24px}.number{font-size:10px;color:#b6a1a0;letter-spacing:.18em;font-weight:700}.reason-title{font-size:clamp(24px,3vw,34px);margin:7px 0 8px}.desc{color:var(--rose);font-size:14px;line-height:1.55;font-weight:600;margin:0}
-.closing{text-align:center;padding:55px 0 95px}.heart{font-size:28px;color:var(--rose)}.closing h2{font-size:clamp(42px,8vw,76px);line-height:1;margin:15px 0}.closing p{color:var(--muted);font-size:14px}.tiny{margin-top:38px;color:#b9a5a1;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-@media(max-width:620px){.grid{gap:12px}.card{border-radius:16px}.card:nth-child(even){margin-top:24px}.card-body{padding:15px 14px 18px}.photo{height:clamp(145px,43vw,220px)}.reason-title{font-size:23px}.desc{font-size:12px}.hero:before{left:-7%}.hero:after{right:-7%}}
-@media(prefers-reduced-motion:no-preference){.hero>*{animation:rise .8s both}.card{animation:rise .7s both}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.14s}.card:nth-child(4){animation-delay:.2s}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
-</style></head><body>
-<header class="hero wrap"><div><div class="kicker">маленькая страница для самого родного человека</div><h1>Мам,<br><em>ты лучшая.</em></h1><p>Олеся, тут всего несколько причин. Хотя на самом деле их гораздо больше.</p><a class="scroll" href="#reasons"><i>↓</i> листай ниже</a></div></header>
-<main id="reasons" class="wrap"><div class="reasons-head"><div class="kicker">моя любимая мама</div><h2>За что я тебя люблю</h2><p>Каждая причина — с отдельным воспоминанием.</p></div>
-<section class="grid">
-<article class="card"><div class="photo"><img src="photos/mom-1.jpg" alt="Фото для причины 1"></div><div class="card-body"><div class="number">01 / ТЕПЛО</div><h3 class="reason-title">С тобой уютно</h3><p class="desc">Ты умеешь сделать даже самый обычный день чуточку теплее.</p></div></article>
-<article class="card"><div class="photo"><img src="photos/mom-2.jpg" alt="Фото для причины 2"></div><div class="card-body"><div class="number">02 / ЗАБОТА</div><h3 class="reason-title">Ты всегда рядом</h3><p class="desc">Чувствовать твою заботу — это знать, что я не один.</p></div></article>
-<article class="card"><div class="photo"><img src="photos/mom-3.jpg" alt="Фото для причины 3"></div><div class="card-body"><div class="number">03 / СИЛА</div><h3 class="reason-title">Ты невероятная</h3><p class="desc">Я восхищаюсь тем, сколько в тебе силы и доброты.</p></div></article>
-<article class="card"><div class="photo"><img src="photos/mom-4.jpg" alt="Фото для причины 4"></div><div class="card-body"><div class="number">04 / УЛЫБКА</div><h3 class="reason-title">Ты умеешь смешить</h3><p class="desc">С тобой даже простые моменты превращаются в истории.</p></div></article>
-<article class="card"><div class="photo"><img src="photos/mom-5.jpg" alt="Фото для причины 5"></div><div class="card-body"><div class="number">05 / ПОДДЕРЖКА</div><h3 class="reason-title">Ты веришь в меня</h3><p class="desc">Твоя поддержка помогает не сдаваться и идти дальше.</p></div></article>
-<article class="card"><div class="photo"><img src="photos/mom-6.jpg" alt="Фото для причины 6"></div><div class="card-body"><div class="number">06 / ПРОСТО ТЫ</div><h3 class="reason-title">Ты — моя мама</h3><p class="desc">И это уже самая главная причина. Люблю тебя. ❤️</p></div></article>
+:root{--bg:#f5f1ed;--paper:#fffdfa;--ink:#302b29;--muted:#827873;--accent:#a94e55;--line:#e7ddd6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+main{width:min(680px,calc(100% - 32px));margin:auto}
+header{text-align:center;padding:76px 12px 48px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,9vw,62px);line-height:1.08;margin:0 0 12px}
+header p{margin:0;color:var(--muted);font-size:15px}
+h2{font-family:Georgia,serif;font-weight:400;text-align:center;font-size:clamp(27px,6vw,38px);margin:0 0 30px}
+.reasons{display:grid;gap:26px;padding-bottom:58px}
+.reason{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.photo{height:clamp(220px,65vw,390px);background:#e8dfd8;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.photo.empty:after{content:"ФОТО 1";position:absolute;inset:0;display:grid;place-items:center;color:#8f8179;font-size:12px;letter-spacing:.14em}
+.caption{padding:17px 19px 20px}
+.caption h3{font:400 23px Georgia,serif;margin:0 0 7px}
+.caption p{font-size:15px;line-height:1.45;color:var(--accent);margin:0}
+footer{text-align:center;padding:10px 0 55px;color:var(--muted);font:italic 18px Georgia,serif}
+@media(min-width:700px){header{padding-top:90px}.reasons{gap:30px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>С Новым годом, мама!</h1><p>Олеся ❤️</p></header>
+<h2>Почему ты лучшая мама</h2>
+<section class="reasons">
+<article class="reason"><div class="photo"><img src="photos/mom-1.jpg" alt="Мама — причина 1"></div><div class="caption"><h3>Твоя забота</h3><p>Ты всегда находишь способ поддержать и согреть.</p></div></article>
+<article class="reason"><div class="photo"><img src="photos/mom-2.jpg" alt="Мама — причина 2"></div><div class="caption"><h3>Твоя доброта</h3><p>Рядом с тобой мир становится лучше.</p></div></article>
+<article class="reason"><div class="photo"><img src="photos/mom-3.jpg" alt="Мама — причина 3"></div><div class="caption"><h3>Твоя сила</h3><p>Я восхищаюсь тем, как ты справляешься со всем.</p></div></article>
+<article class="reason"><div class="photo"><img src="photos/mom-4.jpg" alt="Мама — причина 4"></div><div class="caption"><h3>Твоя улыбка</h3><p>Она делает даже обычный день особенным.</p></div></article>
+<article class="reason"><div class="photo"><img src="photos/mom-5.jpg" alt="Мама — причина 5"></div><div class="caption"><h3>Твоя поддержка</h3><p>Ты веришь в меня, даже когда я сомневаюсь.</p></div></article>
+<article class="reason"><div class="photo"><img src="photos/mom-6.jpg" alt="Мама — причина 6"></div><div class="caption"><h3>Потому что ты — моя мама</h3><p>И это самая главная причина. Люблю тебя!</p></div></article>
 </section>
-</main><footer class="closing wrap"><div class="heart">♡</div><div class="kicker">с новым годом, мам</div><h2>Люблю тебя.</h2><p>Твой ребёнок. Всегда.</p><div class="tiny">сделано специально для Олеси</div></footer>
-<script>document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('error',()=>img.parentElement.classList.add('empty')));</script></body></html>
+<footer>С любовью ❤️</footer>
+</main>
+<script>document.querySelectorAll('.photo img').forEach((img,i)=>img.addEventListener('error',()=>{img.parentElement.classList.add('empty');img.parentElement.dataset.label='ФОТО '+(i+1);img.parentElement.style.setProperty('--n',i+1);img.parentElement.textContent='ФОТО '+(i+1)}));</script>
+</body></html>
